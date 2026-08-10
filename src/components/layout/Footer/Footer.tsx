@@ -6,6 +6,7 @@ import EmailIcon from "@/components/icons/EmailIcon";
 import PinIcon from "@/components/icons/PinIcon";
 import PersonIcon from "@/components/icons/PersonIcon";
 import { useState } from "react";
+import navLinks from "@/data/navLinks.json";
 import "./Footer.scss";
 
 const Footer = () => {
@@ -24,39 +25,23 @@ const Footer = () => {
 	return (
 		<footer className="footer">
 			<nav className="footer-nav">
-				<a href="#hero">
-					<img src="/logo-white.svg" width={150} alt="" />
+				<a href="#uvod">
+					<img src="/logo-white.svg" width={150} alt="eDO Finance & Reality" />
 				</a>
 				<div className="footer-nav-inner">
 					<div className="footer-container">
 						<p>Navigovat</p>
 						<div className="footer__divider"></div>
 						<ul className="footer-nav-list">
-							<li>
-								<a className="footer-nav__link" href="#hero">
-									Úvod
-								</a>
-							</li>
-							<li>
-								<a className="footer-nav__link" href="#about-me">
-									O mně
-								</a>
-							</li>
-							<li>
-								<a className="footer-nav__link" href="#services">
-									Služby
-								</a>
-							</li>
-							<li>
-								<a className="footer-nav__link" href="#why-me">
-									Proč se mnou spolupracovat
-								</a>
-							</li>
-							<li>
-								<a className="footer-nav__link" href="#contact">
-									Kontakt
-								</a>
-							</li>
+							{navLinks.map((link) => {
+								return (
+									<li key={link.label}>
+										<a className="footer-nav__link" href={link.path}>
+											{link.label}
+										</a>
+									</li>
+								);
+							})}
 						</ul>
 					</div>
 					<div className="footer-container">

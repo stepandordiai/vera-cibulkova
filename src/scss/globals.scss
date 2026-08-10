@@ -1,3 +1,18 @@
 @use "./reset";
 @use "./fonts";
 @use "./variables";
+
+html {
+	scroll-behavior: smooth;
+}
+
+::selection {
+	background: var(--clr-3);
+	color: #fff;
+}
+
+body {
+	font-family: var(--font-urbanist);
+	background: var(--clr-4);
+	color: #fff;
+}

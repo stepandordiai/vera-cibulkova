@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from "react";
 import CustomBtnLink from "@/components/CustomBtnLink/CustomBtnLink";
+import navLinks from "@/data/navLinks.json";
+import classNames from "classnames";
 import "./Header.scss";
 
 const Header = () => {
 	const [menuOpen, setMenuOpen] = useState(false);
-
-	function toggleMenu() {
-		setMenuOpen((prev) => !prev);
-	}
 
 	function getRect(
 		sections: (HTMLElement | null)[],
@@ -39,11 +37,11 @@ const Header = () => {
 	// FIXME:
 	useEffect(() => {
 		const sections = [
-			document.getElementById("hero"),
-			document.getElementById("about-me"),
-			document.getElementById("services"),
-			document.getElementById("why-me"),
-			document.getElementById("contact"),
+			document.getElementById("uvod"),
+			document.getElementById("o-mne"),
+			document.getElementById("sluzby"),
+			document.getElementById("proc-se-mnou-spolupracovat"),
+			document.getElementById("kontakt"),
 		];
 		const navLinks =
 			document.querySelectorAll<HTMLAnchorElement>(".header-nav__link");
@@ -67,87 +65,59 @@ const Header = () => {
 	return (
 		<header className="header">
 			<div className="header-inner">
-				<a className="header__logo" href="">
-					<img src="/logo-white.svg" alt="" />
+				<a className="header__logo" href="#uvod">
+					<img src="/logo-white.svg" alt="eDO Finance & Reality" />
 				</a>
 				<nav className="header-nav">
-					<a className="header-nav__link" href="#hero">
-						Úvod
-					</a>
-					<a className="header-nav__link" href="#about-me">
-						O mně
-					</a>
-					<a className="header-nav__link" href="#services">
-						Služby
-					</a>
-					<a className="header-nav__link" href="#why-me">
-						Proč se mnou spolupracovat
-					</a>
-					<a className="header-nav__link" href="#contact">
-						Kontakt
-					</a>
+					{navLinks.map((link) => {
+						return (
+							<a key={link.label} className="header-nav__link" href={link.path}>
+								{link.label}
+							</a>
+						);
+					})}
 				</nav>
 				<div className="header-link-container">
 					<CustomBtnLink path="#contact" name="Nezávazná konzultace" />
 				</div>
 				<button
-					onClick={toggleMenu}
-					className={`menu-btn ${menuOpen ? "menu-btn--active" : ""}`.trim()}
+					onClick={() => setMenuOpen((prev) => !prev)}
+					className={classNames("menu-btn", {
+						"menu-btn--active": menuOpen,
+					})}
+					aria-label={menuOpen ? "Zavřít menu" : "Otevřít menu"}
+					aria-expanded={menuOpen}
+					aria-controls="menu"
 				>
 					<span
-						className={`menu-btn__center-line ${
-							menuOpen ? "menu-btn__center-line--active" : ""
-						}`.trim()}
+						className={classNames("menu-btn__center-line", {
+							"menu-btn__center-line--active": menuOpen,
+						})}
 					></span>
 				</button>
 			</div>
-			<div className={`menu ${menuOpen ? "menu--open" : ""}`}>
+			<div
+				className={classNames("menu", {
+					"menu--open": menuOpen,
+				})}
+				id="menu"
+				hidden={!menuOpen}
+			>
 				<nav className="menu-nav">
-					<a
-						onClick={() => setMenuOpen(false)}
-						className={`menu-nav__link menu-nav__link--active ${
-							menuOpen ? "menu-nav__link--visible" : ""
-						}`}
-						href="#hero"
-					>
-						Úvod
-					</a>
-					<a
-						onClick={() => setMenuOpen(false)}
-						className={`menu-nav__link ${
-							menuOpen ? "menu-nav__link--visible" : ""
-						}`}
-						href="#about-me"
-					>
-						O mně
-					</a>
-					<a
-						onClick={() => setMenuOpen(false)}
-						className={`menu-nav__link ${
-							menuOpen ? "menu-nav__link--visible" : ""
-						}`}
-						href="#services"
-					>
-						Služby
-					</a>
-					<a
-						onClick={() => setMenuOpen(false)}
-						className={`menu-nav__link ${
-							menuOpen ? "menu-nav__link--visible" : ""
-						}`}
-						href="#why-me"
-					>
-						Proč se mnou spolupracovat
-					</a>
-					<a
-						onClick={() => setMenuOpen(false)}
-						className={`menu-nav__link ${
-							menuOpen ? "menu-nav__link--visible" : ""
-						}`}
-						href="#contact"
-					>
-						Kontakt
-					</a>
+					{navLinks.map((link) => {
+						return (
+							<a
+								key={link.label}
+								onClick={() => setMenuOpen(false)}
+								className={classNames("menu-nav__link", {
+									"menu-nav__link--visible": menuOpen,
+								})}
+								href={link.path}
+							>
+								{link.label}
+							</a>
+						);
+					})}
 				</nav>
 			</div>
 		</header>

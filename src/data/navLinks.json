@@ -1,0 +1,22 @@
+[
+	{
+		"label": "Úvod",
+		"path": "#uvod"
+	},
+	{
+		"label": "O mně",
+		"path": "#o-mne"
+	},
+	{
+		"label": "Služby",
+		"path": "#sluzby"
+	},
+	{
+		"label": "Proč se mnou spolupracovat",
+		"path": "#proc-se-mnou-spolupracovat"
+	},
+	{
+		"label": "Kontakt",
+		"path": "#kontakt"
+	}
+]

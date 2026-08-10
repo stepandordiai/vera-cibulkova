@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { type Metadata } from "next";
 import { Urbanist, Ephesis } from "next/font/google";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
@@ -8,7 +8,6 @@ import "@/scss/globals.scss";
 const urbanist = Urbanist({
 	variable: "--font-urbanist",
 	subsets: ["latin"],
-	weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 const ephesis = Ephesis({
@@ -17,11 +16,14 @@ const ephesis = Ephesis({
 	weight: ["400"],
 });
 
+const metaTitle = "Věra Cibulková | Finanční a realitní poradce - EDO Finance";
+const metaDesc =
+	"Hypotéky, investice a prodej nemovitostí na jednom místě. Věra Cibulková – certifikovaný finanční a realitní poradce EDO Finance. Bezplatná konzultace.";
+
 // TODO: learn this
 export const metadata: Metadata = {
-	title: "Věra Cibulková | Finanční a realitní poradce – EDO Finance",
-	description:
-		"Hypotéky, investice a prodej nemovitostí na jednom místě. Věra Cibulková – certifikovaný finanční a realitní poradce EDO Finance v České republice. Bezplatná konzultace.",
+	title: metaTitle,
+	description: metaDesc,
 	keywords: [
 		"finanční poradce",
 		"realitní poradce",
@@ -39,11 +41,10 @@ export const metadata: Metadata = {
 		canonical: BASE_URL,
 	},
 	openGraph: {
-		title: "Věra Cibulková | Finanční a realitní poradce – EDO Finance",
-		description:
-			"Hypotéky, investice a prodej nemovitostí na jednom místě. Certifikovaný poradce EDO Finance. Bezplatná konzultace.",
+		title: metaTitle,
+		description: metaDesc,
 		url: BASE_URL,
-		siteName: "Věra Cibulková – EDO Finance",
+		siteName: "Věra Cibulková - EDO Finance",
 		locale: "cs_CZ",
 		type: "website",
 		images: [
@@ -51,16 +52,9 @@ export const metadata: Metadata = {
 				url: "/vera-cibulkova-og.png",
 				width: 1200,
 				height: 630,
-				alt: "Věra Cibulková – Finanční a realitní poradce EDO Finance",
+				alt: "Věra Cibulková - Finanční a realitní poradce EDO Finance",
 			},
 		],
-	},
-	twitter: {
-		card: "summary_large_image",
-		title: "Věra Cibulková | Finanční a realitní poradce – EDO Finance",
-		description:
-			"Hypotéky, investice a prodej nemovitostí. Certifikovaný poradce EDO Finance. Bezplatná konzultace.",
-		images: ["/docs/screenshots/vera-cibulkova-ss-v1.jpg"],
 	},
 };
 

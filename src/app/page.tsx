@@ -7,7 +7,7 @@ import EmailIcon from "@/components/icons/EmailIcon";
 import PinIcon from "@/components/icons/PinIcon";
 import "./Home.scss";
 
-const servicesData = [
+const services = [
 	{
 		icon: "/services-icons/01.svg",
 		title: "Hypotéky a úvěry",
@@ -35,7 +35,7 @@ const servicesData = [
 	},
 ];
 
-const whyMeData = [
+const whyMe = [
 	{
 		title: "Zkušenosti a nadhled",
 		desc: "Více než 10 let praxe v bankovnictví mi dává hluboký přehled o financích, produktech i schvalovacích procesech. Navrhuji řešení, která jsou realistická a dlouhodobě funkční.",
@@ -57,7 +57,7 @@ const whyMeData = [
 export default function Home() {
 	return (
 		<main className="home">
-			<section className="hero" id="hero">
+			<section className="hero" id="uvod">
 				<div className="hero-container">
 					<AnimatedText>
 						<h1 className="hero__title">
@@ -72,7 +72,7 @@ export default function Home() {
 					</AnimatedText>
 					<CustomBtnLink path="#contact" name="Nezávazná konzultace" />
 					<div className="hero__divider"></div>
-					<a className="hero__link" href="#about-me">
+					<a className="hero__link" href="#o-mne">
 						<span>Posuňte se dolů</span>
 						<span className="hero__link-container">
 							<span className="hero__link-container-inner">
@@ -82,11 +82,17 @@ export default function Home() {
 						</span>
 					</a>
 				</div>
+				<Image
+					src="/vera-cibulkova-01-c.jpg"
+					alt="Věra Cibulková – finanční a realitní poradce"
+					fill
+					priority
+					className="hero__bg"
+					style={{ objectFit: "cover" }}
+				/>
 			</section>
-			<section className="about-me" id="about-me">
-				<h2>
-					<span>O MNĚ</span>
-				</h2>
+			<section className="about-me" id="o-mne">
+				<h2>O mně</h2>
 				<div className="about-me-container">
 					<AnimatedText>
 						<img
@@ -130,12 +136,10 @@ export default function Home() {
 					</div>
 				</div>
 			</section>
-			<section className="services" id="services">
-				<h2>
-					<span>SLUŽBY</span>
-				</h2>
+			<section className="services" id="sluzby">
+				<h2>Služby</h2>
 				<ul className="services-list">
-					{servicesData.map((service, i) => {
+					{services.map((service, i) => {
 						return (
 							<li key={i} className="services-item">
 								<Image
@@ -165,25 +169,23 @@ export default function Home() {
 					})}
 				</ul>
 			</section>
-			<section className="why-me" id="why-me">
-				<h2>
-					<span>PROČ SE MNOU SPOLUPRACOVAT</span>
-				</h2>
+			<section className="why-me" id="proc-se-mnou-spolupracovat">
+				<h2>Proč se mnou spolupracovat</h2>
 				<ul className="why-me-list">
-					{whyMeData.map((whyMe, i) => {
+					{whyMe.map((item, i) => {
 						return (
 							<li key={i} className="why-me-item">
 								<AnimatedText>
-									<h3>{whyMe.title}</h3>
+									<h3>{item.title}</h3>
 								</AnimatedText>
 								<div className="footer__divider"></div>
 								<AnimatedText>
-									<p>{whyMe.desc}</p>
+									<p className="why-me__desc">{item.desc}</p>
 								</AnimatedText>
 								<img
 									className="why-me-item__icon"
 									src="/logo-animal.png"
-									alt={whyMe.title}
+									alt={item.title}
 									loading="lazy"
 								/>
 							</li>
@@ -192,9 +194,7 @@ export default function Home() {
 				</ul>
 			</section>
 			<section className="contact" id="contact">
-				<h2>
-					<span>KONTAKT</span>
-				</h2>
+				<h2>Kontakt</h2>
 				<div className="contact-container">
 					<div className="contact-container-inner">
 						<div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -240,25 +240,25 @@ export default function Home() {
 							}}
 						>
 							<a className="contact__img-link" href="/qr.png">
-								<img src="/qr.png" alt="" />
+								<img src="/qr.png" alt="Vizitka Věra Cibulková" />
 							</a>
 							<a
 								className="contact__img-link"
-								href="https://edogroup.cz/"
+								href="https://edogroup.cz"
 								target="_blank"
 							>
 								<img src="/logo-white.svg" alt="EDO logo" />
 							</a>
 							<a
 								className="contact__img-link"
-								href="https://edomotion.cz/"
+								href="https://edomotion.cz"
 								target="_blank"
 							>
 								<img src="/edo-motion.png" alt="EDO Motion logo" />
 							</a>
 							<a
 								className="contact__img-link"
-								href="https://futurefond.cz/"
+								href="https://futurefond.cz"
 								target="_blank"
 							>
 								<img src="/futurex1.png" alt="FUTURE X1 logo" />
@@ -269,6 +269,7 @@ export default function Home() {
 						className="contact__map"
 						src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d10251.969222832708!2d15.778541000000002!3d50.03024!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470dcc91d914e045%3A0x8e8920c9ebba8835!2sS.%20K.%20Neumanna%201220%2C%20530%2002%20Pardubice%20V-Zelen%C3%A9%20P%C5%99edm%C4%9Bst%C3%AD!5e0!3m2!1sen!2scz!4v1771801361827!5m2!1sen!2scz"
 						referrerPolicy="no-referrer-when-downgrade"
+						title="Mapa – eDO Finance & Reality, S. K. Neumanna 1220, Pardubice"
 					></iframe>
 				</div>
 			</section>
