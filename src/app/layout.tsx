@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 		title: metaTitle,
 		description: metaDesc,
 		url: BASE_URL,
-		siteName: "Věra Cibulková - EDO Finance",
+		siteName: "Věra Cibulková",
 		locale: "cs_CZ",
 		type: "website",
 		images: [
