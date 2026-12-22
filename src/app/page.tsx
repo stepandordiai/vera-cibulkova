@@ -257,7 +257,7 @@ export default function Home() {
 						})}
 					</ul>
 				</section>
-				<section className="contact" id="contact">
+				<section className="contact" id="kontakt">
 					<h2>Kontakt</h2>
 					<div className="contact-container">
 						<div className="contact-container-inner">
